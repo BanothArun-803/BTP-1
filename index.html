@@ -1,0 +1,97 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<!-- ...existing code... -->
+
+<head>
+  <meta charset="UTF-8">
+  <title>B.Tech Project Website</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<!-- ...existing code... -->
+
+<body>
+  <nav class="navbar">
+    <img src="https://www.pngfind.com/pngs/m/107-1079961_iit-kharagpur-logo-hd-png-download.png"
+      alt="IIT Kharagpur Logo" class="nav-logo">
+    <div class="logo">AmoebaDataBase</div>
+
+
+    <div class="navbar-search">
+      <!-- <input type="text" placeholder="Search..."> -->
+      <input type="text" id="navbar-search-input" placeholder="Search...">
+      <span class="search-icon">
+        <!-- SVG for search/lens icon -->
+        <svg height="22" width="22" viewBox="0 0 24 24" fill="none" stroke="#1d3d95" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+      </span>
+      <ul class="search-suggestions" id="search-suggestions"></ul>
+    </div>
+    <ul class="nav-links">
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="my-workspace.html">My Workspace</a></li>
+      <li><a href="data.html">Data</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="help.html">Help</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+  </nav>
+  <nav class="sub-navbar">
+
+  </nav>
+  <main>
+    <div class="sidebar">
+      <h2><span class="italic">Search for...</span></h2>
+      <!-- <div class="expand-collapse">
+      <a href="#">expand all</a> | <a href="#">collapse all</a>
+    </div> -->
+      <input class="search-filter" type="text" placeholder="Filter the searches below...">
+      <ul class="search-list">
+  <li>
+    <a href="organisms.html" class="organisms-toggle" id="organisms-link">
+      <span class="triangle" id="organisms-triangle">&#9654;</span>
+      Organisms
+    </a>
+    <ul class="organism-sublist" id="organism-sublist" style="display: none;">
+      <li><a href="entamoeba-histolytica.html">Entamoeba histolytica</a>
+        <ul class="organism-details">
+          <li><a href="transcriptomics.html">Transcriptomics</a></li>
+          <li><a href="genome-sequence.html">Genome Sequence</a></li>
+          <li><a href="mrna-sequence.html">mRNA Sequence</a></li>
+          <li><a href="protein-sequence.html">Protein Sequence</a></li>
+          <li><a href="pdb.html">PDB</a></li>
+        </ul>
+      </li>
+      <li><a href="entamoeba-invadens.html">Entamoeba invadens</a>
+        <ul class="organism-details">
+          <li><a href="transcriptomics.html">Transcriptomics</a></li>
+          <li><a href="genome-sequence.html">Genome Sequence</a></li>
+          <li><a href="mrna-sequence.html">mRNA Sequence</a></li>
+          <li><a href="protein-sequence.html">Protein Sequence</a></li>
+          <li><a href="pdb.html">PDB</a></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li><a href="genes.html">Genes</a></li>
+  <li><a href="popset-isolate-sequences.html">Popset Isolate Sequences</a></li>
+  <li><a href="genomic-sequences.html">Genomic Sequences</a></li>
+  <li><a href="genomic-segments.html">Genomic Segments</a></li>
+  <li><a href="snps.html">SNPs</a></li>
+  <li><a href="ests.html">ESTs</a></li>
+  <li><a href="metabolic-pathways.html">Metabolic Pathways</a></li>
+  <li><a href="compounds.html">Compounds</a></li>
+</ul>
+    </div>
+    <!-- Your content here -->
+  </main>
+  <script src="navbar-shrink.js"></script>
+  <script src="navbar-search.js"></script>
+  <script src="sidebar-search.js"></script>
+</body>
+
+</html>

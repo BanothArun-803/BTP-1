@@ -1,0 +1,431 @@
+/* styles.css */
+body {
+  margin: 0;
+  min-height: 100vh;
+    background: linear-gradient(135deg, #0a0f2c 0%, #937a28 100%);
+   /* background: linear-gradient(135deg, #011dc2 0%, #937a28 100%); */
+  color: #fff;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  padding: 0 40px;
+  height: 110px;
+  position: fixed;           /* Make navbar fixed */
+  top: 0;                    /* Stick to top */
+  left: 0;
+  width: 100%;               /* Full width */
+  z-index: 1000;
+  /* background: transparent; */
+  background:  rgba(20, 30, 60, 0.55);
+  border-bottom: 1.5px solid #1d3d95; /* Fine border added */
+  box-shadow: 0 1px 8px 0 rgba(149, 6, 6, 0.05); /* Optional: subtle shadow */
+   background-image: url('https://media.sciencephoto.com/image/c0249446/800wm/C0249446-Amoeba_protozoa,_light_micrograph.jpg');
+  background-size: cover;
+  background-position: center;
+  background-blend-mode: darken;
+
+}
+.navbar.shrink{
+  height: 70px;
+  padding: 0 24px;
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-right: 40px;
+  letter-spacing: 1px;
+}
+.nav-logo {
+  height: 64px;
+  width: auto;
+  margin-right: 18px;
+  background: transparent;
+  transition: height 0.3s;
+}
+
+.navbar.shrink .nav-logo {
+  height: 40px; /* Adjust height when navbar shrinks */
+}
+.navbar-search {
+ margin-right: 30px;
+ display: flex;
+ align-items: center;
+  position: relative;
+}
+
+.navbar-search input[type="text"] {
+  padding: 7px 36px 7px 14px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  outline: none;
+  transition: border 0.2s;
+  width: 200px;
+}
+.navbar-search input[type="text"]:focus {
+  border: 1.5px solid #1d3d95;
+}
+.navbar-search .search-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.search-suggestions {
+  position: absolute;
+  top: 110%;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  color: #222;
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  z-index: 2000;
+  max-height: 200px;
+  overflow-y: auto;
+  display: none;
+}
+.search-suggestions.active {
+  display: block;
+}
+.search-suggestions li {
+  padding: 10px 15px;
+  cursor: pointer;
+  /* optional */
+  transition: background 0.2s; 
+}
+.search-suggestions li:hover {
+  background: #e6f0fa;
+}
+
+/* Adjust main margin-top for new navbar height */
+main {
+  display: flex;
+  margin-top: 166px;
+  justify-content: flex-start;
+}
+/* Shrink main margin-top when navbar shrinks */
+body.shrink-main main {
+  margin-top: 70px;
+}
+
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex: 1;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: inherit;
+  text-decoration: none;
+  display: block;
+  padding: 8px 0;
+  transition: color 0.2s;
+  font-size: 1.18rem;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+
+ .nav-links a:hover,
+.nav-links a:focus {
+ color: #5ecbff;
+}
+/* ...existing code... */
+
+@media (max-width: 700px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    height: auto;
+    padding: 10px 20px;
+  }
+  .logo {
+    /* margin-bottom: 10px;
+    font-size: 1.5rem; */
+     font-size: 2.3rem;
+  font-weight: bold;
+  margin-right: 40px;
+  letter-spacing: 1px;
+  }
+  .nav-links {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .nav-links li {
+    font-size: 1rem;
+    padding: 5px 0;
+  }
+}
+
+
+.sidebar {
+  width: 320px;
+  background: #f7f7f7;
+  border: 1.5px solid #d2d2d2;
+  border-radius: 0 0 6px 6px;
+  padding: 24px 18px 18px 18px;
+  margin-right: 0;
+  margin-left: 0;
+  margin-top: 0;
+  min-height: calc(100vh - 24px); /* Sidebar always fills the viewport minus top margin */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  position: relative; /* Not sticky or fixed, so content scrolls normally */
+  z-index: 1;
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.sidebar h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  margin: 0 0 10px 0;
+}
+
+.sidebar .italic {
+  font-style: italic;
+  color: #0f1314;
+}
+
+.expand-collapse {
+  font-size: 1rem;
+  margin-bottom: 10px;
+  color: #1d3d95;
+}
+
+.expand-collapse a {
+  color: #1d3d95;
+  text-decoration: underline;
+  cursor: pointer;
+  margin: 0 2px;
+}
+
+.search-filter {
+  width: auto;
+  padding: 7px 10px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  border: 1.5px solid #ccc;
+  font-size: 1rem;
+  outline: none;
+}
+
+.search-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.search-list li {
+  margin-bottom: 10px;
+}
+.search-list a {
+  display: block;
+  width: 250px;
+  background: #dedede;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 1.08rem;
+  text-align: left;
+  color: #222;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+.search-list a:hover, .search-list a:focus {
+  background: #1d3d95;
+  color: #fff;
+}
+
+.search-list button {
+  width: 100%;
+  background: #dedede;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 1.08rem;
+  text-align: left;
+  cursor: pointer;
+transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+  font-weight: 500;
+}
+
+.search-list button:hover, .search-list button:focus {
+  background: #1d3d95;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(29,61,149,0.15);
+  outline: none;
+}
+
+/* Responsive: stack sidebar on top for small screens */
+@media (max-width: 700px) {
+  .sidebar {
+    width: 100%;
+    margin: 0;
+    border-radius: 0 0 6px 6px;
+    min-height: auto;
+    padding: 18px 10px;
+  }
+}
+
+/* sub nav bar */
+/* ...existing code... */
+
+/* Sub-navbar styles */
+.sub-navbar {
+  width: 100%;
+  background:#003f65;
+  color: #fff;
+  position: fixed;
+  top: 110px; /* Height of the large navbar */
+  left: 0;
+  z-index: 999;
+  height: 56px; /* Fixed height */
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  
+  border-bottom: 1.5px solid #1d3d95;
+}
+
+.sub-navbar ul {
+  display: flex;
+  gap: 40px;
+  margin: 0;
+  padding: 0 40px;
+  list-style: none;
+  width: 100%;
+}
+
+.sub-navbar li {
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.sub-navbar li:hover {
+  color: #ffd700;
+}
+
+/* When main navbar shrinks, move sub-navbar up */
+.navbar.shrink + .sub-navbar {
+  top: 70px; /* Shrunk navbar height */
+}
+
+/* Adjust main margin-top for both navbars */
+main {
+  display: flex;
+  margin-top: 166px; /* 110px (navbar) + 56px (sub-navbar) */
+  justify-content: flex-start;
+}
+
+/* Shrink main margin-top when navbar shrinks */
+body.shrink-main main {
+  margin-top: 126px;
+}
+
+/* ...existing sidebar and responsive code... */
+
+/* Add this to your styles.css for better sublist appearance */
+.organism-sublist {
+  list-style: disc inside;
+  margin: 8px 0 0 18px;
+  padding: 0;
+}
+/* .organism-sublist li a {
+  background: none;
+  color: #1d3d95;
+  font-size: 1rem;
+  padding: 4px 0;
+  width: auto;
+  border-radius: 0;
+  font-weight: 400;
+  transition: color 0.2s, background 0.2s, text-decoration 0.2s;
+} */
+
+.organism-sublist li a {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  background: #dedede;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 1.08rem;
+  text-align: left;
+  color: #222;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+
+.organism-sublist li a:hover,
+.organism-sublist li a:focus {
+  color: #fff;
+  background: #1d3d95;
+  text-decoration: none;
+  border-radius: 10px;
+}
+.organisms-toggle {
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.triangle {
+  display: inline-block;
+  margin-right: 8px;
+  font-size: 1rem;
+  transition: transform 0.2s;
+}
+/* When open, rotate the triangle down */
+.triangle.open {
+  transform: rotate(90deg);
+}
+
+.organism-sublist {
+  transition: max-height 0.3s;
+  overflow: hidden;
+}
+
+.organism-details {
+  list-style: disc inside;
+  margin: 8px 0 0 18px;
+  padding: 0;
+}
+.organism-details li a {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  background: #dedede;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 1.08rem;
+  text-align: left;
+  color: #222;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+.organism-details li a:hover,
+.organism-details li a:focus {
+  background: #1d3d95;
+  color: #fff;
+  border-radius: 10px;
+  text-decoration: none;
+}
